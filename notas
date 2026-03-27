@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int main(){
+    int notas[10000];
+
+    int nota_atual;
+    int i = 0;
+
+    scanf("%d", &nota_atual);
+
+    while(nota_atual != -1){
+        notas[i] = nota_atual;
+        i++;
+        scanf("%d", &nota_atual);
+    };
+    int x;
+    for (int j = i-1; j >= 0; j--){
+        x = notas[j];
+        printf("%d ", x);
+    }
+    printf("\nquantidade: %d", i);
+    
+    float media;
+    int soma = 0;
+    
+    for(int a = 0; a < i; a--){
+        soma = soma + notas[a];
+    }
+    media = (float)soma / i;
+    
+    printf("media: %.2f", media);
+}
